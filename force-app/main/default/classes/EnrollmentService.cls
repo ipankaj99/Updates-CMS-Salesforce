@@ -5,7 +5,7 @@ public with sharing class EnrollmentService {
             return 'Not Completed';
         }
 
-        // Query student with related payment
+        
         Student__c s = [
             SELECT
                 Name,
@@ -25,7 +25,7 @@ public with sharing class EnrollmentService {
             LIMIT 1
         ];
 
-        // 1️⃣ Determine Personal Detail Status
+       
         Boolean personalComplete =
             s.Name != null &&
             s.First_Name__c != null &&
@@ -50,7 +50,7 @@ public with sharing class EnrollmentService {
 
         String personalStatus = personalComplete ? 'Completed' : 'Not Completed';
 
-        // 2️⃣ Determine Fee / Payment Status
+        
         if (s.Payments__r.isEmpty()) {
         
             return 'Cant create Enrollmenet First Pay the Fees';
@@ -69,7 +69,7 @@ public with sharing class EnrollmentService {
         }
         
         if (!personalComplete && feeStatus == 'Not Paid' && (exemptionStatus != 'Exempted')) {
-            return ''; // Personal incomplete + fee not paid + not exempted → empty
+            return ''; 
         }
         if (personalComplete && (feeStatus == 'Paid' || exemptionStatus == 'Exempted')) {
             return 'Completed';

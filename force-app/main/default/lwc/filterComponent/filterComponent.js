@@ -142,14 +142,14 @@ wiredFilters(results) {
 
         }
         
-        // remove rules created locally but not applied (undo local add)
+       
         if (this.newFilter.length > 0) {
             const newIds = new Set(this.newFilter.map(r => r.id));
             this.rules = this.rules.filter(rule => !newIds.has(rule.id));
             this.newFilter = [];
         }
 
-  //want to undo editedFilter
+ 
    if (this.editedFilters.length > 0) {
     const editedFiltersMap = new Map(this.editedFilters.map(r => [r.id, r]));
     this.rules = this.rules.map(r => {
@@ -255,7 +255,7 @@ wiredFilters(results) {
                 isReference: this.ruleFieldOptions.find(f => f.value === this.newField)?.isReference || false
             };
 
-            // store edited rule
+         
             this.editedFilters = [...this.editedFilters, updatedRule];
 
             return updatedRule;

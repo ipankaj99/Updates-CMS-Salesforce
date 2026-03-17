@@ -620,7 +620,7 @@ const fields = {
                 ];
             } 
             else if (tabValue === 'Enrollement') {
-                // optional: if you later add a Course__c Apex method, you can fill columns here
+              
                 this.activeTab = 'Enrollement__c';
                 this.columns = [
                     { label: 'Student Name', fieldName: 'StudentName', type: 'text' },
@@ -812,7 +812,7 @@ const fields = {
     
         createPaymentRecord() {
             console.log("payment record created");
-            // Example save logic: replace 'Payment__c' with your actual object API name
+            
             const fields = {
                 Student_Name__c: this.studentName,
                 Exemption_Status__c: this.exemptionStatus,
