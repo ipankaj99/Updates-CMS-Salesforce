@@ -1,0 +1,70 @@
+<template>
+    <template if:true={show}>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+
+                <header class="slds-modal__header">
+                    <lightning-button-icon
+                        icon-name="utility:close"
+                        alternative-text="Close"
+                        onclick={handleClose}>
+                    </lightning-button-icon>
+
+                    <h2 class="slds-text-heading_medium">Filter Records</h2>
+                </header>
+
+                <div class="slds-modal__content slds-p-around_large">
+
+                    <template for:each={rules} for:item="rule">
+                        <div key={rule.id} class="rule-box">
+
+                            <lightning-combobox
+                                label="Field"
+                                value={rule.selectedRuleField}
+                                options={ruleFieldOptions}
+                                data-id={rule.id}
+                                onchange={onFieldChange}>
+                            </lightning-combobox>
+
+                            <lightning-combobox
+                                label="Operator"
+                                value={rule.selectedRuleOperator}
+                                options={rule.ruleOperatorOptions}
+                                data-id={rule.id}
+                                onchange={onOperatorChange}>
+                            </lightning-combobox>
+
+                            <lightning-input
+                                if:true={rule.isType}
+                                label="Value"
+                                value={rule.selectedRuleValue}
+                                type={rule.type}
+                                data-id={rule.id}
+                                onchange={onValueChange}>
+                            </lightning-input>
+
+                            <lightning-button-icon
+                                icon-name="utility:delete"
+                                data-id={rule.id}
+                                onclick={onRemoveRule}>
+                            </lightning-button-icon>
+
+                        </div>
+                    </template>
+
+                    <lightning-button
+                        label="+ Add Rule"
+                        onclick={onAddRule}>
+                    </lightning-button>
+
+                </div>
+
+                <footer class="slds-modal__footer">
+                    <lightning-button label="Cancel" onclick={handleClose}></lightning-button>
+                    <lightning-button variant="brand" label="Apply" onclick={handleApply}></lightning-button>
+                </footer>
+
+            </div>
+        </section>
+    </template>
+</template>

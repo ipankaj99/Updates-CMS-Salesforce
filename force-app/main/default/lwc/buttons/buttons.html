@@ -1,0 +1,304 @@
+<template>
+    <lightning-card>
+
+       
+        <div style="display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; background: #f4f6f9; border-bottom: 1px solid #e0e5ee; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.1);">
+            <div style="display: flex; align-items: center;">
+                <a href="javascript:void(0);" onclick={anchorCall}>
+                    <img src={getIconUrl} style="width: 50px; height: 50px; border-radius: 50%; margin-right: 14px; box-shadow: 0 2px 6px rgba(0,0,0,0.15);" />
+                </a>
+                <div>
+                    <div style="font-size: 20px; font-weight: 600; color: #1c1c1c;">
+                        {recordType}
+                    </div>
+                    <div style="font-size: 14px; color: #6b6f76;">
+                        {recordDescription}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+       
+        <div style="padding: 16px;">
+            <lightning-tabset variant="scoped">
+                <lightning-tab label="Faculty" onactive={handleData} value="Faculty">
+                    <div style="display: flex; justify-content: flex-end; align-items: center; gap: 16px; margin-bottom: 20px;">
+                        <c-filter-component active-tab="Faculty__c" onfilterapplied={handleFilterApplied} onfilterreset={handleFilterReset}></c-filter-component>
+                        <lightning-button variant="brand" label="Create New Faculty" icon-name="utility:add" onclick={showFacultyBox}></lightning-button>
+                    </div>
+                    <div style="background: white; border-radius: 8px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); padding: 14px;">
+                        <c-table-component columns={columns} data={data}></c-table-component>
+                    </div>
+                </lightning-tab>
+
+                <lightning-tab label="Department" onactive={handleData} value="Department">
+                    <div style="display: flex; justify-content: flex-end; align-items: center; gap: 16px; margin-bottom: 20px;">
+                        <c-filter-component active-tab="Department__c" onfilterapplied={handleFilterApplied} onfilterreset={handleFilterReset}></c-filter-component>
+                        <lightning-button variant="brand" label="Create New Department" icon-name="utility:add" onclick={showDepartmentBox}></lightning-button>
+                    </div>
+                    <div style="background: white; border-radius: 8px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); padding: 14px;">
+                        <c-table-component columns={columns} data={data}></c-table-component>
+                    </div>
+                </lightning-tab>
+
+                <lightning-tab label="Payment" onactive={handleData} value="Payment">
+                    <div style="display: flex; justify-content: flex-end; align-items: center; gap: 16px; margin-bottom: 20px;">
+                        <c-filter-component active-tab="Payment__c" onfilterapplied={handleFilterApplied} onfilterreset={handleFilterReset}></c-filter-component>
+                        <lightning-button variant="brand" label="Create New Payment" icon-name="utility:add" onclick={showPaymentBox}></lightning-button>
+                    </div>
+                    <div style="background: white; border-radius: 8px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); padding: 14px;">
+                        <c-table-component columns={columns} data={data}></c-table-component>
+                    </div>
+                </lightning-tab>
+
+                <lightning-tab label="Enrollement" onactive={handleData} value="Enrollement">
+                    <div style="display: flex; justify-content: flex-end; align-items: center; gap: 16px; margin-bottom: 20px;">
+                        <c-filter-component active-tab="Enrollement__c" onfilterapplied={handleFilterApplied} onfilterreset={handleFilterReset}></c-filter-component>
+                        <lightning-button variant="brand" label="Create New Enrollement" icon-name="utility:add" onclick={showEnrollementBox}></lightning-button>
+                    </div>
+                    <div style="background: white; border-radius: 8px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); padding: 14px;">
+                        <c-table-component columns={columns} data={data}></c-table-component>
+                    </div>
+                </lightning-tab>
+            </lightning-tabset>
+        </div>
+    </lightning-card>
+
+    <template if:true={isShowFaculty}>
+        <section role="dialog" class="slds-modal slds-fade-in-open" aria-modal="true">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <div style="display:flex; flex-direction: row-reverse; " >
+                                <lightning-button-icon
+                                icon-name="utility:close"
+                                alternative-text="Close"
+                                onclick={hideFacultyBox}>
+                            </lightning-button-icon>
+                            </div>
+                    <!-- <lightning-button-icon icon-name="utility:close" onclick={hideFacultyBox} class="slds-modal__close"></lightning-button-icon> -->
+                    <h2 class="slds-text-heading_medium">Create New Faculty</h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium">
+                    <div class="section-title">Basic Details</div>
+                    <lightning-input label="First Name" value={firstName} onchange={handleFirstNameChange}></lightning-input>
+                    <lightning-input label="Last Name" value={lastName} onchange={handleLastNameChange}></lightning-input>
+                    <lightning-input type="date" label="Date of Birth" value={dateOfBirth} onchange={handleDOB}></lightning-input>
+                    <lightning-input type="number" label="Experience" value={experience} onchange={handleExperience}></lightning-input>
+                    <lightning-combobox label="Select a Department" value={department} options={optionDepartments} onchange={handleDepartmentChange}></lightning-combobox>
+
+                    <div class="section-title slds-m-top_medium">Contact Details</div>
+                    <lightning-input type="email" label="Email" value={email} onchange={handleEmailChange}></lightning-input>
+                    <lightning-input type="tel" label="Mobile No" value={mobileNo} onchange={handleMobileChange}></lightning-input>
+                    <lightning-input type="tel" label="Emergency No" value={emergencyNo} onchange={handleEmergencyChange}></lightning-input>
+
+                    <div class="slds-grid slds-wrap slds-gutters_small">
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-combobox label="Country" value={address.country} options={getCountryOptions} onchange={handleCountryChange}></lightning-combobox>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-combobox label="State/Province" value={address.province} options={getProvinceOptions}  onchange={handleProvinceChange}></lightning-combobox>
+                        </div>
+                        <div class="slds-col slds-size_1-of-1">
+                            <lightning-input label="Street" value={address.street} onchange={handleStreetChange}></lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input label="City" value={address.city} onchange={handleCityChange}></lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2">
+                            <lightning-input label="Postal Code" value={address.postalCode} onchange={handlePostalCodeChange}></lightning-input>
+                        </div>
+                    </div>
+                </div>
+                <footer class="slds-modal__footer">
+                    <lightning-button variant="neutral" label="Cancel" onclick={hideFacultyBox}></lightning-button>
+                    <lightning-button variant="brand" label="Save" onclick={createFacultyRecord}></lightning-button>
+                </footer>
+            </div>
+        </section>
+       
+        <div class="slds-backdrop slds-backdrop_open" ></div>
+    </template>
+
+    <template if:true={isShowDepartment}>
+        <section role="dialog" class="slds-modal slds-fade-in-open" aria-modal="true">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <div style="display:flex; flex-direction: row-reverse; " >
+                                <lightning-button-icon
+                                icon-name="utility:close"
+                                alternative-text="Close"
+                                onclick={hideDepartmentBox}>
+                            </lightning-button-icon>
+                            </div>
+                    <!-- <lightning-button-icon icon-name="utility:close" onclick={hideDepartmentBox} class="slds-modal__close"></lightning-button-icon> -->
+                    <h2 class="slds-text-heading_medium">Create New Department</h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium">
+                    <div class="section-title">Department Details</div>
+                    <lightning-input label="Department Name" value={departmentName} onchange={handleDepartmentNameChange}></lightning-input>
+                </div>
+                <footer class="slds-modal__footer">
+                    <lightning-button variant="neutral" label="Cancel" onclick={hideDepartmentBox}></lightning-button>
+                    <lightning-button variant="brand" label="Save" onclick={createDepartmentRecord}></lightning-button>
+                </footer>
+            </div>
+        </section>
+       
+    </template>
+
+
+
+        <template if:true={isShowPayment}>
+        <section role="dialog" class="slds-modal slds-fade-in-open" aria-modal="true">
+           
+                <div class="slds-modal slds-fade-in-open">
+                    <div class="slds-modal__container">
+                        <header class="slds-modal__header">
+                            <div style="display:flex; flex-direction: row-reverse;">
+                                <lightning-button-icon
+                                    icon-name="utility:close"
+                                    alternative-text="Close"
+                                    onclick={hidePaymentBox}>
+                                </lightning-button-icon>
+                            </div>
+                            <h2 class="slds-text-heading_medium">Create New Payment</h2>
+                        </header>
+            
+                        <div class="slds-modal__content slds-p-around_medium">
+                            <div class="section-title">Payment Details</div>
+            
+                            <!-- <lightning-input 
+                                label="Student Name" 
+                                value={studentName} 
+                                onchange={handleStudentNameChange}>
+                            </lightning-input> -->
+
+                            <lightning-combobox
+                            label="Student"
+                            placeholder="Select Student"
+                            value={studentName}
+                            options={optionStudents}
+                            onchange={handleStudentNameChange}>
+                        </lightning-combobox>
+            
+                            <lightning-combobox
+                                label="Exemption Status"
+                                value={exemptionStatus}
+                                placeholder="Select Status"
+                                options={exemptionOptions}
+                                onchange={handleExemptionChange}>
+                            </lightning-combobox>
+            
+                            <lightning-input 
+                                label="Amount" 
+                                type="number" 
+                                value={amount} 
+                                onchange={handleAmountChange} 
+                                disabled={isAmountDisabled}>
+                            </lightning-input>
+            
+                            <lightning-input 
+                                label="Fees Status" 
+                                value={feesStatus} 
+                                disabled>
+                            </lightning-input>
+                        </div>
+            
+                        <footer class="slds-modal__footer">
+                            <lightning-button variant="neutral" label="Cancel" onclick={hidePaymentBox}></lightning-button>
+                            <lightning-button variant="brand" label="Save" onclick={createPaymentRecord}></lightning-button>
+                        </footer>
+                    </div>
+                </div>
+           
+        </section>
+       
+    </template>
+
+
+
+
+
+    <template if:true={isShowEnrollement}>
+        <section role="dialog" class="slds-modal slds-fade-in-open" aria-modal="true">
+           <section role="dialog" class="slds-modal slds-fade-in-open" aria-modal="true">
+    <div class="slds-modal__container">
+
+
+    <!-- Header -->
+    <header class="slds-modal__header">
+        <lightning-button-icon
+            icon-name="utility:close"
+            alternative-text="Close"
+            onclick={hideEnrollementBox}
+            class="slds-modal__close">
+        </lightning-button-icon>
+
+        <h2 class="slds-text-heading_medium slds-text-align_center">
+            Create New Enrollment
+        </h2>
+    </header>
+    <div class="slds-modal__content slds-p-around_large">
+        <div class="slds-grid slds-wrap slds-gutters">
+            <div class="slds-col slds-size_1-of-1 slds-p-bottom_small">
+                <lightning-combobox
+                    label="Student"
+                    placeholder="Select Student"
+                    value={studentId}
+                    options={optionStudents}
+                    onchange={handleStudentChange}>
+                </lightning-combobox>
+            </div>
+            <div class="slds-col slds-size_1-of-1 slds-p-bottom_small">
+                <lightning-combobox
+                    label="Course"
+                    placeholder="Select Course"
+                    value={courseId}
+                    options={optionCourses}
+                    onchange={handleCourseChange}>
+                </lightning-combobox>
+            </div>
+            <div class="slds-col slds-size_1-of-1 slds-p-bottom_small">
+                <!-- <lightning-combobox
+                    label="Status"
+                    placeholder="Select Status"
+                    value={statusId}
+                    options={optionStatus}
+                    onchange={handleStatusChange}>
+                </lightning-combobox> -->
+            </div>
+            <div class="slds-col slds-size_1-of-1">
+                <lightning-input
+                    type="date"
+                    label="Enrollment Date"
+                    value={enrollementDate}
+                    disabled
+                    onchange={handleEnrollementDateChange}>
+                </lightning-input>
+            </div>
+        </div>
+    </div>
+    <footer class="slds-modal__footer">
+        <lightning-button
+            variant="neutral"
+            label="Cancel"
+            onclick={hideEnrollementBox}>
+        </lightning-button>
+        <lightning-button
+            variant="brand"
+            label="Save Enrollment"
+            onclick={createEnrollementRecord}
+            class="slds-m-left_small">
+        </lightning-button>
+    </footer>
+</div>
+
+
+</section>
+
+        </section>
+       
+        <div class="slds-backdrop slds-backdrop_open" ></div>
+    </template>
+
+</template>

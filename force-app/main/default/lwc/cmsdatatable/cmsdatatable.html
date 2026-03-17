@@ -1,0 +1,31 @@
+<template>
+    <table style="width: 100%; border-collapse: collapse; background: white;">
+        <thead>
+            <tr style="background-color: #f3f3f3; border-bottom: 2px solid #dddbda;">
+                <template for:each={columns} for:item="col">
+                    <th key={col.fieldName} class="slds-p-around_small">{col.label}</th>
+                </template>
+            </tr>
+        </thead>
+        <tbody>
+            <template if:true={hasRows}>
+                <template for:each={rows} for:item="row">
+                    <tr key={row._key}>
+                        <template for:each={row.cells} for:item="cell">
+                            <td key={cell.key} class="slds-p-around_small">{cell.value}</td>
+                        </template>
+                    </tr>
+                </template>
+            </template>
+            <template if:false={hasRows}>
+                <tr>
+                    <td class="slds-p-around_small slds-text-align_center" 
+                        style="color: #999; font-style: italic;"
+                        colspan="10">
+                        No records found.
+                    </td>
+                </tr>
+            </template>
+        </tbody>
+    </table>
+</template>

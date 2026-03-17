@@ -1,0 +1,42 @@
+<template>
+    <div class="table-container">
+
+        <!-- FILTER BAR -->
+        <template if:true={showFilter}>
+            <div class="filter-container">
+                <lightning-input
+                    type="search"
+                    label="Filter"
+                    onchange={handleFilter}
+                    placeholder="Search records...">
+                </lightning-input>
+            </div>
+        </template>
+
+        <!-- TABLE -->
+        <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_fixed-layout">
+            <thead>
+                <tr>
+                    <template for:each={columns} for:item="col">
+                        <th key={col.field} scope="col">
+                            <div class="slds-truncate">{col.label}</div>
+                        </th>
+                    </template>
+                </tr>
+            </thead>
+
+            <tbody>
+                <template for:each={processedData} for:item="row">
+                    <tr key={row.Id}>
+                        <template for:each={row.cells} for:item="cell">
+                            <td key={cell.key}>
+                                <div class="slds-truncate">{cell.value}</div>
+                            </td>
+                        </template>
+                    </tr>
+                </template>
+            </tbody>
+        </table>
+
+    </div>
+</template>

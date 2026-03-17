@@ -1,0 +1,114 @@
+<template>
+    <template if:true={isVisible}>
+        <section role="dialog" tabindex="-1" 
+                 class="slds-modal slds-fade-in-open" 
+                 style="display: flex; align-items: center; justify-content: center;">
+            <div class="slds-modal__container" style="max-width: 900px; width: 90%;">
+
+                <!-- Header -->
+                <header class="slds-modal__header" 
+                        style="background-color: rgb(230, 146, 146); color: white; position: relative;">
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" 
+                            title="Close" 
+                            onclick={handleClose}
+                            style="position: absolute; right: 1rem; top: 1rem;">
+                        <lightning-icon icon-name="utility:close" variant="error" size="small"></lightning-icon>
+                    </button>
+                    <h2 class="slds-text-heading_medium" style="color: white;">Filter Records</h2>
+                </header>
+
+                <!-- Body -->
+                <div class="slds-modal__content slds-p-around_large" 
+                     style="background: #ffffff; max-height: 450px; overflow-y: auto;">
+
+                    <template for:each={rules} for:item="rule">
+                        <div key={rule.id} 
+                             style="background: #f4f6fb; padding: 15px; border-radius: 10px; margin-bottom: 15px; box-shadow: 0 2px 6px rgba(0,0,0,0.05);">
+                            <div style="display: flex; gap: 15px; align-items: end; flex-wrap: wrap;">
+
+                                <!-- Field -->
+                                <div style="flex: 1; min-width: 180px;">
+                                    <lightning-combobox 
+                                        data-id={rule.id}
+                                        label="Field" 
+                                        value={rule.selectedRuleField} 
+                                        options={ruleFieldOptions} 
+                                        disabled={rule.isFieldDisabled}
+                                        onchange={handleRuleFieldChange}>
+                                    </lightning-combobox>
+                                </div>
+
+                                <!-- Operator -->
+                                <div style="flex: 1; min-width: 150px;">
+                                    <lightning-combobox 
+                                        data-id={rule.id}
+                                        label="Operator" 
+                                        value={rule.selectedRuleOperator} 
+                                        options={rule.ruleOperatorOptions} 
+                                        disabled={rule.isOperatorDisabled}
+                                        onchange={handleOperatorChange}>
+                                    </lightning-combobox>
+                                </div>
+
+                                <!-- Value: text/number/date input -->
+                                <div style="flex: 1; min-width: 180px;">
+                                    <template if:true={rule.isType}>
+                                        <lightning-input 
+                                            data-id={rule.id}
+                                            type={rule.type} 
+                                            value={rule.selectedRuleValue} 
+                                            label="Value" 
+                                            disabled={rule.isValueDisabled} 
+                                            placeholder={rule.placeholder}
+                                            onchange={handleValueChange}>
+                                        </lightning-input>
+                                    </template>
+
+                                    <!-- Value: picklist/boolean combobox -->
+                                    <template if:false={rule.isType}>
+                                        <lightning-combobox 
+                                            data-id={rule.id}
+                                            label="Value" 
+                                            value={rule.selectedRuleValue} 
+                                            options={rule.ruleValueOptions} 
+                                            disabled={rule.isValueDisabled}
+                                            onchange={handleValueChange}>
+                                        </lightning-combobox>
+                                    </template>
+                                </div>
+
+                                <!-- Remove rule button -->
+                                <div style="display: flex; align-items: center;">
+                                    <lightning-button-icon 
+                                        icon-name="utility:delete" 
+                                        alternative-text="Remove" 
+                                        variant="bare" 
+                                        onclick={handleRemoveRule} 
+                                        data-id={rule.id}>
+                                    </lightning-button-icon>
+                                </div>
+
+                            </div>
+                        </div>
+                    </template>
+
+                    <!-- Add Rule button -->
+                    <div style="text-align: center; margin-top: 10px;">
+                        <lightning-button 
+                            variant="neutral" 
+                            label="+ Add Rule" 
+                            onclick={handleAddRules}>
+                        </lightning-button>
+                    </div>
+                </div>
+
+                <!-- Footer -->
+                <footer class="slds-modal__footer" style="background: #f3f3f3;">
+                    <lightning-button variant="neutral" label="Cancel" onclick={handleClose}></lightning-button>
+                    <lightning-button variant="brand" label="Apply" onclick={handleApply} class="slds-m-left_small"></lightning-button>
+                </footer>
+
+            </div>
+        </section>
+    </template>
+</template>

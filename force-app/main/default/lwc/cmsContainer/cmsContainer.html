@@ -1,0 +1,109 @@
+<template>
+    <lightning-card>
+
+        <!-- HEADER -->
+        <div class="slds-p-horizontal_medium slds-p-vertical_small slds-grid slds-align_absolute-center">
+            <img src={getIconUrl}
+                 style="width:40px; height:40px; border:1px solid #dddbda; border-radius:50%;" />
+
+            <div class="slds-m-left_medium">
+                <h3 class="slds-text-heading_small">
+                    {recordType}
+                </h3>
+                <p class="slds-text-body_small">
+                    {recordDescription}
+                </p>
+            </div>
+        </div>
+
+        <!-- TABS -->
+        <lightning-tabset variant="scoped">
+
+            <!-- FACULTY -->
+            <lightning-tab label="Faculty" value="Faculty" onactive={handleData}>
+                <div class="slds-p-around_medium">
+
+                    <div class="slds-grid slds-grid_align-spread slds-m-bottom_small">
+                        <lightning-button label="Create New Faculty"
+                                          variant="success"
+                                          onclick={showFacultyBox}>
+                        </lightning-button>
+
+                        <lightning-button label="Filter"
+                                          icon-name="utility:filterList"
+                                          onclick={openFilter}>
+                        </lightning-button>
+                    </div>
+
+                    <c-reusable-table
+                        columns={facultyColumns}
+                        data={fetchedFaculty}
+                        show-filter="true">
+                    </c-reusable-table>
+
+                </div>
+            </lightning-tab>
+
+            <!-- DEPARTMENT -->
+            <lightning-tab label="Department" value="Department" onactive={handleData}>
+                <div class="slds-p-around_medium">
+
+                    <div class="slds-grid slds-grid_align-spread slds-m-bottom_small">
+                        <lightning-button label="Create New Department"
+                                          variant="success"
+                                          onclick={showDepartmentBox}>
+                        </lightning-button>
+
+                        <lightning-button label="Filter"
+                                          icon-name="utility:filterList"
+                                          onclick={openFilter}>
+                        </lightning-button>
+                    </div>
+
+                    <c-reusable-table
+                        columns={departmentColumns}
+                        data={fetchedDepartment}
+                        show-filter="true">
+                    </c-reusable-table>
+
+                </div>
+            </lightning-tab>
+
+            <!-- PAYMENT -->
+            <lightning-tab label="Payment" value="Payment" onactive={handleData}>
+                <div class="slds-p-around_medium">
+
+                    <div class="slds-grid slds-grid_align-end slds-m-bottom_small">
+                        <lightning-button label="Filter"
+                                          icon-name="utility:filterList"
+                                          onclick={openFilter}>
+                        </lightning-button>
+                    </div>
+
+                    <c-reusable-table
+                        columns={paymentColumns}
+                        data={fetchedPayment}
+                        show-filter="true">
+                    </c-reusable-table>
+
+                </div>
+            </lightning-tab>
+
+        </lightning-tabset>
+
+        <!-- FILTER MODAL -->
+        <c-reusable-filter
+            show={showFilter}
+            rules={rules}
+            rule-field-options={ruleFieldOptions}
+            onclose={closeFilter}
+            onapply={applyFilter}
+            onfieldchange={handleRuleFieldChange}
+            onoperatorchange={handleOperatorChange}
+            onvaluechange={handleValueChange}
+            onaddrule={handleAddRules}
+            onremoverule={handleRemoveRule}>
+        </c-reusable-filter>
+
+    </lightning-card>
+</template>

@@ -1,0 +1,10 @@
+.table-container {
+    background: white;
+    padding: 12px;
+    border-radius: 6px;
+}
+
+.filter-container {
+    margin-bottom: 10px;
+    max-width: 250px;
+}

@@ -1,0 +1,4 @@
+table, th, td {
+  border: 1px solid rgb(4, 87, 47);
+  border-collapse: collapse;
+}

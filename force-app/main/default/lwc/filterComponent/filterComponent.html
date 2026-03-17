@@ -1,0 +1,155 @@
+<template>
+
+    <lightning-button-menu icon-name="utility:settings" alternative-text="Settings" menu-alignment="right">
+        <lightning-menu-item
+            icon-name="utility:filterList"
+            label="Filter"
+            onclick={filterClick}>
+        </lightning-menu-item>
+    </lightning-button-menu>
+
+    <template if:true={showFilter}>
+      <section role="dialog" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container"
+                 style={filterBlurStyle}>
+
+                <header class="slds-modal__header">
+                    <div style="display:flex; flex-direction: row-reverse; " >
+                                <lightning-button-icon
+                                icon-name="utility:close"
+                                alternative-text="Close"
+                                onclick={closeFilter}>
+                            </lightning-button-icon>
+                            </div>
+                    <h2 class="slds-text-heading_medium">Filter Records</h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium">
+                <template if:false={getRule}>
+    <div class="slds-box slds-theme_shade slds-m-top_small slds-text-align_center slds-text-color_weak">
+        No Filters Applied
+    </div>
+</template>
+                <template for:each={rules} for:item="rule">
+                    <div key={rule.id}
+                         class="slds-box slds-m-bottom_small slds-grid slds-grid_align-spread">
+                        <div>
+                            {rule.selectedRuleField}
+                            {rule.selectedRuleOperator}
+                            {rule.selectedRuleValue}
+                        </div>
+                        <div>
+                            <lightning-button-icon
+                                icon-name="utility:edit"
+                                data-id={rule.id}
+                                onclick={editRule}
+                                class="slds-m-right_small">
+                            </lightning-button-icon>
+                            <lightning-button-icon
+                                icon-name="utility:delete"
+                                data-id={rule.id}
+                                onclick={handleRemoveRule}>
+                            </lightning-button-icon>
+                        </div>
+                    </div>
+                </template>
+                  
+                        <div class="slds-m-top_medium slds-text-align_center">
+                        <div style="display:flex;  justify-content: space-between; ">
+                        <lightning-button
+                            label="Add Rule"
+                            onclick={openAddRule}
+                            class="slds-m-right_small">
+                        </lightning-button>
+
+                        <lightning-button
+                            variant="destructive-text"
+                            label="Delete All"
+                            onclick={handleDeleteAll}>
+                        </lightning-button>
+                    </div>
+                    </div>
+                </div>
+                <footer class="slds-modal__footer">
+
+                    <lightning-button
+                        label="Cancel"
+                        onclick={closeFilter}
+                        class="slds-m-right_small">
+                    </lightning-button>
+
+                    <lightning-button
+                        variant="brand"
+                        label="Apply"
+                        onclick={applyFilter}>
+                    </lightning-button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+    <template if:true={showAddRule}>
+        <section role="dialog" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container" style="max-width:500px; z-index:1100;">
+                <header class="slds-modal__header">
+                  <div style="display:flex; flex-direction: row-reverse; " >
+                                <lightning-button-icon
+                                icon-name="utility:close"
+                                alternative-text="Close"
+                                onclick={closeAddRule}>
+                            </lightning-button-icon>
+                            </div>
+                    <h2 class="slds-text-heading_medium">Add Filter Rule</h2>
+                </header>
+
+
+                <div class="slds-modal__content slds-p-around_medium">
+
+                    <lightning-combobox
+                        label="Field"
+                        value={newField}
+                        options={ruleFieldOptions}
+                        onchange={handleFieldChange}>
+                    </lightning-combobox>
+
+                    <lightning-combobox
+                        label="Operator"
+                        value={newOperator}
+                        options={operatorOptions}
+                        onchange={handleOperatorChange}>
+                    </lightning-combobox>
+
+                    <lightning-input
+                        label="Value"
+                        value={newValue}
+                        onchange={handleValueChange}>
+                    </lightning-input>
+
+                </div>
+
+
+                <footer class="slds-modal__footer">
+
+                    <lightning-button
+                        label="Cancel"
+                        onclick={closeAddRule}
+                        class="slds-m-right_small">
+                    </lightning-button>
+
+                    <lightning-button
+                        variant="brand"
+                        label="Save"
+                        onclick={addRule}>
+                    </lightning-button>
+
+                </footer>
+
+            </div>
+
+        </section>
+
+        <div class="slds-backdrop slds-backdrop_open"></div>
+
+    </template>
+
+</template>
